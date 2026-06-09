@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oẳn Tù Tì AI FairPlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="title">
+        <span class="title-icon">✊</span>
+        Oẳn Tù Tì AI FairPlay
+        <span class="title-icon">✋</span>
+      </h1>
+      <p class="subtitle">Rock Paper Scissors with AI Fair Play System</p>
+    </header>
+
+    <main class="card" id="main-card">
+      <div class="camera-wrapper">
+        <div class="camera-container" id="camera-container">
+          <video id="webcam" autoplay playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div id="countdown-overlay" class="countdown-overlay" style="display:none;">
+            <span id="countdown-text">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-bar">
+        <div class="status-row">
+          <span id="status-text" class="status-text">Initializing camera...</span>
+          <span id="confidence-display" class="confidence-text">Conf: --%</span>
+        </div>
+      </div>
+
+      <div class="players-row">
+        <div class="player-card" id="player1-card">
+          <div class="player-label">
+            <span class="player-dot dot-p1"></span>
+            Player 1
+          </div>
+          <div class="player-gesture" id="player1-gesture">
+            <span class="gesture-emoji" id="p1-emoji">-</span>
+            <span class="gesture-name" id="p1-name">Waiting...</span>
+          </div>
+          <div class="player-ready" id="p1-ready">Press <kbd>A</kbd> to ready</div>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="player-card" id="player2-card">
+          <div class="player-label">
+            <span class="player-dot dot-p2"></span>
+            Player 2
+          </div>
+          <div class="player-gesture" id="player2-gesture">
+            <span class="gesture-emoji" id="p2-emoji">-</span>
+            <span class="gesture-name" id="p2-name">Waiting...</span>
+          </div>
+          <div class="player-ready" id="p2-ready">Press <kbd>L</kbd> to ready</div>
+        </div>
+      </div>
+
+      <div id="result-area" class="result-area" style="display:none;">
+        <div class="result-text" id="result-text"></div>
+      </div>
+
+      <div id="ready-area" class="ready-area" style="display:none;">
+        <div class="ready-status" id="ready-status">Press <kbd>A</kbd> (P1) + <kbd>L</kbd> (P2) to ready up</div>
+      </div>
+
+      <button id="start-btn" class="btn btn-glow" style="display:none;" disabled>
+        <span class="btn-icon">▶</span>
+        Start Round
+      </button>
+
+      <div id="error-area" class="error-area" style="display:none;">
+        <span class="error-icon">⚠</span>
+        <span id="error-text"></span>
+      </div>
+    </main>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Match History</h2>
+        <button id="clear-history" class="btn btn-sm">Clear All</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>P1 Gesture</th>
+              <th>P2 Gesture</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
