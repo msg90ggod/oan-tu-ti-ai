@@ -331,11 +331,7 @@
 
     if (state === STATE.IDLE) {
       updateReadyDisplay();
-      if (handsDetected >= 2) {
-        setStatus('Press your key to ready up', 'ready');
-      } else {
-        setStatus('Show 2 hands to play', '');
-      }
+      setStatus('Press your key to ready up', 'ready');
     }
 
     if (state === STATE.WAITING) {
@@ -352,10 +348,6 @@
       setStatus('Both players must ready up', 'error');
       return;
     }
-    if (handsDetected < 2) {
-      setStatus('Need 2 hands to start', 'error');
-      return;
-    }
 
     state = STATE.COUNTDOWN;
     roundActive = true;
@@ -366,19 +358,6 @@
 
     setStatus('Round starting...', 'countdown-active');
     startCountdownSequence();
-
-    // Start gesture detection immediately (don't wait for countdown)
-    waitingSnapshot = [null, null];
-    waitingStableSince = null;
-    playerFirstShow = [null, null];
-    state = STATE.WAITING;
-    setStatus('Show your gesture now!', 'ready');
-
-    waitingTimer = setTimeout(() => {
-      if (state === STATE.WAITING) {
-        showError('Time out. Please try again.');
-      }
-    }, 15000);
   }
 
   function startCountdownSequence() {
@@ -412,6 +391,7 @@
 
     setTimeout(() => {
       countdownOverlay.style.display = 'none';
+      startWaiting();
     }, 600);
   }
 
@@ -522,11 +502,7 @@
     player1Card.className = 'player-card';
     player2Card.className = 'player-card';
 
-    if (handsDetected >= 2) {
-      setStatus('Press your key to ready up', 'ready');
-    } else {
-      setStatus('Show 2 hands to play', '');
-    }
+    setStatus('Press your key to ready up', 'ready');
 
     updateReadyDisplay();
     updateGestureDisplay();
@@ -637,10 +613,6 @@
 
   function toggleReady(playerIdx) {
     if (state !== STATE.IDLE) return;
-    if (handsDetected < 2) {
-      setStatus('Need 2 hands to ready up', 'error');
-      return;
-    }
     playerReady[playerIdx] = !playerReady[playerIdx];
     updateReadyDisplay();
 
@@ -852,7 +824,7 @@
       renderHistory();
       readyArea.style.display = 'block';
       startBtn.style.display = 'none';
-      setStatus('Show 2 hands to play', '');
+      setStatus('Press your key to ready up', 'ready');
 
       video.addEventListener('play', () => {
         canvas.width = video.videoWidth;
